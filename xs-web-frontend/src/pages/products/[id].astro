@@ -1,0 +1,86 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { id: '1' } },
+    { params: { id: '2' } },
+    { params: { id: '3' } },
+  ];
+}
+
+const product = {
+  id: 1,
+  name: 'IGBT中频炉 100kW',
+  model: 'XD-IGBT-100',
+  category: 'IGBT中频炉',
+  description: '适用于金属熔炼、锻造加热的标准型IGBT中频炉',
+  powerRange: '100kW',
+  frequencyRange: '500Hz-2000Hz',
+  voltage: '380V/50Hz',
+  features: JSON.stringify(['IGBT全数字控制', '效率≥95%', '功率因数≥0.95', '多重保护功能', '触摸屏操作界面']),
+  specs: JSON.stringify({ '额定功率': '100kW', '频率范围': '500Hz-2000Hz', '输入电压': '380V/50Hz', '冷却方式': '水冷', '控制方式': '全数字DSP' }),
+  imageUrl: '',
+};
+---
+
+<MainLayout title={product.name} description={`${product.name} - ${product.description}`}>
+  <section class="py-12">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-sm text-gray-400 mb-6">
+        <a href="/" class="hover:text-primary">首页</a> /
+        <a href="/products" class="hover:text-primary">产品中心</a> /
+        <span class="text-gray-600">{product.model}</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div class="aspect-square bg-gray-100 rounded-xl flex items-center justify-center text-gray-400">
+          产品大图
+        </div>
+
+        <div>
+          <span class="text-sm text-primary bg-primary/5 px-3 py-1 rounded-full">{product.category}</span>
+          <h1 class="text-2xl md:text-3xl font-bold mt-3">{product.name}</h1>
+          <p class="text-gray-500 mt-2">型号：{product.model}</p>
+          <p class="text-gray-600 mt-4 leading-relaxed">{product.description}</p>
+          <div class="mt-6 flex gap-4">
+            <a href={`/inquiry?model=${product.model}`} class="bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-accent-dark transition-colors">
+              立即询价
+            </a>
+            <button class="border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-colors">
+              加入对比
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16">
+        <h2 class="text-2xl font-bold mb-6">技术参数</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse">
+            <tbody>
+              {Object.entries(JSON.parse(product.specs)).map(([key, value]) => (
+                <tr class="border-b">
+                  <td class="py-3 px-4 bg-gray-50 font-medium w-40 text-gray-700">{key}</td>
+                  <td class="py-3 px-4 text-gray-600">{String(value)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <h2 class="text-2xl font-bold mb-6">产品特点</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {JSON.parse(product.features).map((feat: string) => (
+            <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-lg">
+              <span class="text-primary">✓</span>
+              <span>{feat}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

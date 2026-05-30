@@ -1,0 +1,14 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import InquiryForm from '../components/InquiryForm';
+---
+
+<MainLayout title="在线询价">
+  <section class="py-16">
+    <div class="max-w-2xl mx-auto px-4">
+      <h1 class="text-3xl font-bold mb-2 text-center">在线询价</h1>
+      <p class="text-gray-500 text-center mb-10">填写下方表单，我们将在24小时内与您联系</p>
+      <InquiryForm client:load />
+    </div>
+  </section>
+</MainLayout>

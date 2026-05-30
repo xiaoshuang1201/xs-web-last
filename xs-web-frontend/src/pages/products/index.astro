@@ -1,0 +1,52 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+
+const products = [
+  { id: 1, model: 'XD-IGBT-100', name: 'IGBT中频炉 100kW', category: 'IGBT中频炉', powerRange: '100kW', description: '标准型IGBT中频炉', imageUrl: '' },
+  { id: 2, model: 'XD-IGBT-250', name: 'IGBT中频炉 250kW', category: 'IGBT中频炉', powerRange: '250kW', description: '标准型IGBT中频炉', imageUrl: '' },
+  { id: 3, model: 'XD-IGBT-500', name: 'IGBT中频炉 500kW', category: 'IGBT中频炉', powerRange: '500kW', description: '节能型IGBT中频炉', imageUrl: '' },
+  { id: 4, model: 'XD-IGBT-1000', name: 'IGBT中频炉 1000kW', category: 'IGBT中频炉', powerRange: '1000kW', description: '大功率IGBT中频炉', imageUrl: '' },
+  { id: 5, model: 'XD-IGBT-2000', name: 'IGBT中频炉 2000kW', category: 'IGBT中频炉', powerRange: '2000kW', description: '旗舰级超大功率IGBT中频炉', imageUrl: '' },
+];
+
+const categories = ['全部', 'IGBT中频炉', 'KGPS中频炉', '配件'];
+---
+
+<MainLayout title="产品中心" description="新鼎电炉IGBT中频炉全系列产品，功率50kW-5000kW">
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h1 class="text-3xl font-bold mb-8 text-center">产品中心</h1>
+
+      <div class="flex gap-3 mb-10 justify-center flex-wrap">
+        {categories.map(cat => (
+          <button class="px-4 py-2 rounded-full text-sm font-medium border border-gray-300 hover:border-primary hover:text-primary transition-colors">
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {products.map(p => (
+          <div class="border rounded-xl overflow-hidden hover:shadow-lg transition-shadow group">
+            <div class="h-48 bg-gray-100 flex items-center justify-center text-gray-400">
+              产品图片
+            </div>
+            <div class="p-5">
+              <span class="text-xs text-primary font-medium bg-primary/5 px-2 py-1 rounded">{p.category}</span>
+              <h3 class="font-bold text-lg mt-2">{p.name}</h3>
+              <p class="text-sm text-gray-500 mt-1">型号：{p.model} | 功率：{p.powerRange}</p>
+              <div class="flex gap-3 mt-4">
+                <a href={`/products/${p.id}`} class="flex-1 text-center border border-primary text-primary py-2 rounded-lg text-sm font-medium hover:bg-primary hover:text-white transition-colors">
+                  了解详情
+                </a>
+                <a href={`/inquiry?model=${p.model}`} class="flex-1 text-center bg-accent text-white py-2 rounded-lg text-sm font-medium hover:bg-accent-dark transition-colors">
+                  立即询价
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import Navigation from '../components/Navigation';
+import Footer from '../components/Footer';
+import ChatWidget from '../components/ChatWidget';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = '新鼎电炉科技 - IGBT中频炉专业制造商' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} | 新鼎电炉科技</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  </head>
+  <body class="min-h-screen flex flex-col bg-white">
+    <Navigation client:load />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer client:load />
+    <ChatWidget client:load />
+  </body>
+</html>

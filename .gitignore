@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+.turbo/
+.idea/
+.superpowers/
+*.log
+.DS_Store
+test-*.html
+diagnose.html
+*.zip

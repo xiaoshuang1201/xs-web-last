@@ -1,0 +1,18 @@
+{
+  "enabledPlugins": {},
+  "permissions": {
+    "allow": [
+      "Bash(mkdir *)",
+      "Bash(mvn *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(ls *)",
+      "Bash(cd E:/xs-web-last/*)",
+      "Bash(curl *)",
+      "Bash(python *)",
+      "Bash(powershell *)",
+      "Edit(E:/xs-web-last/**)",
+      "Write(E:/xs-web-last/**)"
+    ]
+  }
+}

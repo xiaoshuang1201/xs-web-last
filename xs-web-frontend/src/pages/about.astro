@@ -1,0 +1,59 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="关于我们">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h1 class="text-3xl font-bold mb-8 text-center">关于新鼎电炉</h1>
+
+      <div class="prose max-w-none mb-12">
+        <p class="text-lg text-gray-600 leading-relaxed">
+          新鼎电炉科技有限公司是一家专注于IGBT中频炉研发、制造和销售的高新技术企业。公司拥有雄厚的技术研发实力和丰富的行业经验，致力于为客户提供高效、节能、可靠的感应加热设备。
+        </p>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-6">资质证书</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+        {[1,2,3,4].map(i => (
+          <div class="aspect-[3/4] bg-gray-100 rounded-lg flex items-center justify-center text-gray-400">
+            证书 {i}
+          </div>
+        ))}
+      </div>
+
+      <h2 class="text-2xl font-bold mb-6">发展历程</h2>
+      <div class="space-y-6 relative before:absolute before:left-4 before:top-0 before:bottom-0 before:w-0.5 before:bg-gray-200">
+        {[
+          { year: '2018', event: '公司成立，进军中频炉市场' },
+          { year: '2019', event: '首台IGBT中频炉交付客户使用' },
+          { year: '2020', event: '通过ISO9001质量管理体系认证' },
+          { year: '2022', event: '年产能突破100台' },
+          { year: '2024', event: '产品升级，全线切换新一代IGBT模块' },
+        ].map(item => (
+          <div class="flex gap-6 relative">
+            <div class="w-8 h-8 bg-primary rounded-full flex-shrink-0 flex items-center justify-center relative z-10">
+              <div class="w-2 h-2 bg-white rounded-full"></div>
+            </div>
+            <div>
+              <span class="font-bold text-primary">{item.year}</span>
+              <p class="text-gray-600">{item.event}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 p-8 bg-gray-50 rounded-xl">
+        <h2 class="text-2xl font-bold mb-4">联系我们</h2>
+        <div class="space-y-2 text-gray-600">
+          <p>📞 电话：400-xxx-xxxx</p>
+          <p>📧 邮箱：contact@xdinglu.com</p>
+          <p>📍 地址：待填写</p>
+        </div>
+        <div class="mt-4 h-64 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400">
+          地图位置（待嵌入）
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

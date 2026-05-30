@@ -1,0 +1,229 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="首页" description="新鼎电炉科技 - IGBT中频炉专业制造商，提供高效节能的感应加热解决方案">
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden" style="background:linear-gradient(180deg, #fefcf9, #fff 50%)">
+    <div class="max-w-[1800px] mx-auto px-6 lg:px-12 pt-14 md:pt-24 pb-16 md:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="hero-badge inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-primary/6 text-primary text-sm font-semibold mb-10">
+            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            IGBT 中频炉专业制造商
+          </div>
+          <h1 class="hero-title text-6xl md:text-7xl lg:text-[5rem] font-extrabold text-surface-dark leading-[1.03] mb-8 tracking-tight">
+            <span class="hero-title-line block overflow-hidden"><span class="block">新鼎电炉</span></span>
+            <span class="hero-title-line block overflow-hidden"><span class="block text-primary">科技有限公司</span></span>
+          </h1>
+          <p class="hero-sub text-lg md:text-xl text-gray-500 leading-relaxed mb-10 max-w-lg">
+            专注 IGBT 中频炉研发制造，功率覆盖 50kW – 5000kW，为客户提供高效节能的感应加热解决方案。
+          </p>
+          <div class="hero-btns flex flex-wrap gap-4">
+            <a href="/products" class="btn-primary inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5 active:scale-[0.97]">
+              探索产品
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </a>
+            <a href="/customer-service" class="btn-outline inline-flex items-center gap-2 border border-gray-200 hover:border-primary/40 text-gray-600 hover:text-primary px-8 py-4 rounded-xl font-semibold transition-all duration-300">
+              在线咨询
+            </a>
+          </div>
+          <div class="hero-stats flex gap-12 mt-14 pt-12 border-t border-gray-100">
+            <div class="stat-item">
+              <div class="text-2xl font-extrabold text-surface-dark"><span class="stat-num" data-target="50">0</span><span class="text-primary">kW</span></div>
+              <div class="text-xs text-gray-400 mt-1">最低功率</div>
+            </div>
+            <div class="stat-item">
+              <div class="text-2xl font-extrabold text-surface-dark"><span class="stat-num" data-target="5000">0</span><span class="text-primary">kW</span></div>
+              <div class="text-xs text-gray-400 mt-1">最高功率</div>
+            </div>
+            <div class="stat-item">
+              <div class="text-2xl font-extrabold text-surface-dark"><span class="stat-num" data-target="95">0</span><span class="text-primary">%</span></div>
+              <div class="text-xs text-gray-400 mt-1">效率标准</div>
+            </div>
+          </div>
+        </div>
+        <!-- 右侧轮播 -->
+        <div class="relative hidden lg:block hero-carousel">
+          <div class="aspect-[4/5] rounded-2xl overflow-hidden relative bg-gray-100" id="hero-carousel">
+            <div class="carousel-track flex h-full" id="carousel-track">
+              <div class="carousel-slide w-full h-full flex-shrink-0 bg-gradient-to-br from-[#fefaf7] to-[#fdf5f0] flex items-center justify-center relative">
+                <span class="text-6xl font-black text-black/[0.03]">01</span>
+                <div class="absolute bottom-6 left-6 text-left">
+                  <p class="text-xs text-gray-400 tracking-wider uppercase">Standard Series</p>
+                  <p class="text-lg font-bold text-surface-dark">标准型 IGBT 中频炉</p>
+                </div>
+              </div>
+              <div class="carousel-slide w-full h-full flex-shrink-0 bg-gradient-to-br from-[#fdf6f2] to-[#fceee5] flex items-center justify-center relative">
+                <span class="text-6xl font-black text-black/[0.03]">02</span>
+                <div class="absolute bottom-6 left-6 text-left">
+                  <p class="text-xs text-gray-400 tracking-wider uppercase">Energy Saving</p>
+                  <p class="text-lg font-bold text-surface-dark">节能型 IGBT 中频炉</p>
+                </div>
+              </div>
+              <div class="carousel-slide w-full h-full flex-shrink-0 bg-gradient-to-br from-[#fcf1ea] to-[#fbe8dd] flex items-center justify-center relative">
+                <span class="text-6xl font-black text-black/[0.03]">03</span>
+                <div class="absolute bottom-6 left-6 text-left">
+                  <p class="text-xs text-gray-400 tracking-wider uppercase">Custom</p>
+                  <p class="text-lg font-bold text-surface-dark">定制型 IGBT 中频炉</p>
+                </div>
+              </div>
+            </div>
+            <button class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white shadow-md flex items-center justify-center transition-all hover:scale-105 carousel-prev" aria-label="上一张">
+              <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+            </button>
+            <button class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white shadow-md flex items-center justify-center transition-all hover:scale-105 carousel-next" aria-label="下一张">
+              <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+            <div class="absolute bottom-4 right-4 flex gap-2" id="carousel-dots">
+              <button class="w-2 h-2 rounded-full bg-primary transition-all dot-active"></button>
+              <button class="w-2 h-2 rounded-full bg-gray-300 transition-all"></button>
+              <button class="w-2 h-2 rounded-full bg-gray-300 transition-all"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 为什么选择我们 -->
+  <section style="background:linear-gradient(180deg, #fefcf9 0%, #fef9f5 40%, #fefaf7 100%)" class="py-24 md:py-32">
+    <div class="max-w-[1800px] mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 ">
+        <p class="text-primary text-xs tracking-[0.22em] uppercase mb-3 font-semibold">Why Xinding</p>
+        <h2 class="text-4xl font-extrabold text-surface-dark mb-4" style="text-wrap:balance">为什么选择新鼎电炉</h2>
+        <p class="text-gray-500 max-w-lg mx-auto text-sm">聚焦感应加热技术，以卓越品质赢得数百家企业信赖</p>
+      </div>
+      <div class="grid grid-cols-4 gap-5">
+        <div class="adv-card adv-1 bg-white rounded-2xl p-9 text-center hover:shadow-xl hover:-translate-y-1.5 transition-all duration-500 cursor-default group">
+          <div class="adv-icon w-14 h-14 rounded-2xl bg-primary/[0.06] group-hover:bg-primary/[0.1] flex items-center justify-center mx-auto mb-5 transition-all duration-500 group-hover:scale-110 text-2xl">⚡</div>
+          <h3 class="font-bold text-lg mb-2 text-surface-dark">技术领先</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">IGBT 全数字控制技术<br/>效率 ≥ 95%，功率因数 ≥ 0.95</p>
+        </div>
+        <div class="adv-card adv-2 bg-white rounded-2xl p-9 text-center hover:shadow-xl hover:-translate-y-1.5 transition-all duration-500 cursor-default group" style="background:linear-gradient(180deg, #fffaf7 0%, #fff 100%)">
+          <div class="adv-icon w-14 h-14 rounded-2xl bg-primary/[0.08] group-hover:bg-primary/[0.14] flex items-center justify-center mx-auto mb-5 transition-all duration-500 group-hover:scale-110 text-2xl">🛡️</div>
+          <h3 class="font-bold text-lg mb-2 text-surface-dark">品质保障</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">严格品控体系<br/>核心部件一年质保，终身技术支持</p>
+        </div>
+        <div class="adv-card adv-3 bg-white rounded-2xl p-9 text-center hover:shadow-xl hover:-translate-y-1.5 transition-all duration-500 cursor-default group" style="background:linear-gradient(180deg, #fff5ef 0%, #fff 100%)">
+          <div class="adv-icon w-14 h-14 rounded-2xl bg-primary/[0.10] group-hover:bg-primary/[0.16] flex items-center justify-center mx-auto mb-5 transition-all duration-500 group-hover:scale-110 text-2xl">⏱️</div>
+          <h3 class="font-bold text-lg mb-2 text-surface-dark">快速响应</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">售后 48 小时内响应<br/>专业技术团队全程护航</p>
+        </div>
+        <div class="adv-card adv-4 bg-white rounded-2xl p-9 text-center hover:shadow-xl hover:-translate-y-1.5 transition-all duration-500 cursor-default group" style="background:linear-gradient(180deg, #fff0e8 0%, #fff 100%)">
+          <div class="adv-icon w-14 h-14 rounded-2xl bg-primary/[0.12] group-hover:bg-primary/[0.18] flex items-center justify-center mx-auto mb-5 transition-all duration-500 group-hover:scale-110 text-2xl">🏭</div>
+          <h3 class="font-bold text-lg mb-2 text-surface-dark">案例丰富</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">覆盖金属熔炼、锻造加热<br/>等多个工业领域</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产品展示 -->
+  <section class="py-24 md:py-32" style="background:#fafaf8">
+    <div class="max-w-[1800px] mx-auto px-6 lg:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-16 ">
+        <div>
+          <p class="text-primary text-xs tracking-[0.22em] uppercase mb-3 font-semibold">Products</p>
+          <h2 class="text-4xl font-extrabold text-surface-dark" style="text-wrap:balance">产品系列</h2>
+        </div>
+        <a href="/products" class="inline-flex items-center gap-2 text-primary font-semibold text-sm mt-4 lg:mt-0 hover:gap-3 transition-all">
+          查看全部产品
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </a>
+      </div>
+      <div class="grid grid-cols-3 gap-7">
+        <a href="/products/1" class="prod-card group block bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500">
+          <div class="h-56 flex items-center justify-center relative overflow-hidden" style="background:linear-gradient(135deg, #fefaf7, #fdf5f0)">
+            <span class="text-6xl font-black text-black/[0.03] transition-transform duration-500 group-hover:scale-110">01</span>
+          </div>
+          <div class="p-7">
+            <h3 class="font-bold text-xl mb-2 text-surface-dark group-hover:text-primary transition-colors">标准型 IGBT 中频炉</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">功率 100kW – 2000kW，适用于金属熔炼、锻造加热</p>
+          </div>
+        </a>
+        <a href="/products/2" class="prod-card group block bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500">
+          <div class="h-56 flex items-center justify-center relative overflow-hidden" style="background:linear-gradient(135deg, #fdf6f2, #fceee5)">
+            <span class="text-6xl font-black text-black/[0.03] transition-transform duration-500 group-hover:scale-110">02</span>
+          </div>
+          <div class="p-7">
+            <h3 class="font-bold text-xl mb-2 text-surface-dark group-hover:text-primary transition-colors">节能型 IGBT 中频炉</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">能效比更高，适合对电费敏感的大功率场景</p>
+          </div>
+        </a>
+        <a href="/products/3" class="prod-card group block bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500">
+          <div class="h-56 flex items-center justify-center relative overflow-hidden" style="background:linear-gradient(135deg, #fcf1ea, #fbe8dd)">
+            <span class="text-6xl font-black text-black/[0.03] transition-transform duration-500 group-hover:scale-110">03</span>
+          </div>
+          <div class="p-7">
+            <h3 class="font-bold text-xl mb-2 text-surface-dark group-hover:text-primary transition-colors">定制型 IGBT 中频炉</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">按需定制功率、频率、冷却方式</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 md:py-32 bg-primary text-center">
+    <div class="max-w-2xl mx-auto px-6 scale-in">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4" style="text-wrap:balance">准备好开始了吗？</h2>
+      <p class="text-white/75 mb-10 text-sm md:text-base">告诉我们您的需求，我们的工程师将在 24 小时内为您提供专业方案。</p>
+      <a href="/inquiry" class="inline-flex items-center gap-2 bg-white text-primary px-12 py-4 rounded-xl font-bold hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.97]">
+        立即询价
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+      </a>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero 入场
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.8 } });
+  tl.from('.hero-badge', { y: 30, opacity: 0, duration: 0.5 })
+    .from('.hero-title-line span', { y: 60, opacity: 0, stagger: 0.15, duration: 0.9 }, '-=0.3')
+    .from('.hero-sub', { y: 30, opacity: 0 }, '-=0.5')
+    .from('.hero-btns a', { y: 20, opacity: 0, stagger: 0.1, duration: 0.5 }, '-=0.3')
+    .from('.stat-item', { y: 20, opacity: 0, stagger: 0.08, duration: 0.5 }, '-=0.2');
+
+  // 统计数字滚动
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    gsap.from(el, {
+      textContent: 0, duration: 2, ease: 'power2.out', delay: 1.5,
+      snap: { textContent: 1 },
+      onUpdate() { el.textContent = Math.round(this.targets()[0].textContent); },
+    });
+  });
+
+  // CTA 缩放浮现
+  gsap.from('.scale-in', {
+    scrollTrigger: { trigger: '.scale-in', start: 'top 85%' },
+    scale: 0.92, opacity: 0, duration: 0.8, ease: 'power3.out',
+  });
+
+  // 轮播
+  (() => {
+    const track = document.getElementById('carousel-track');
+    const dots = document.querySelectorAll('#carousel-dots button');
+    const prev = document.querySelector('.carousel-prev');
+    const next = document.querySelector('.carousel-next');
+    if (!track || !dots.length) return;
+    let idx = 0, total = dots.length, timer;
+    function goTo(i) {
+      idx = ((i % total) + total) % total;
+      gsap.to(track, { x: -idx * 100 + '%', duration: 0.6, ease: 'power2.inOut' });
+      dots.forEach((d, j) => { d.className = j === idx ? 'w-2 h-2 rounded-full bg-primary transition-all' : 'w-2 h-2 rounded-full bg-gray-300 transition-all'; });
+    }
+    function nextSlide() { goTo(idx + 1); }
+    function resetTimer() { clearInterval(timer); timer = setInterval(nextSlide, 4000); }
+    if (prev) prev.addEventListener('click', () => { goTo(idx - 1); resetTimer(); });
+    if (next) next.addEventListener('click', () => { nextSlide(); resetTimer(); });
+    resetTimer();
+  })();
+</script>

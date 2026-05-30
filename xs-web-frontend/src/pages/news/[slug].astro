@@ -1,0 +1,34 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'xdinglu-2025-casting-expo' } },
+  ];
+}
+
+const newsContent = {
+  title: '新鼎电炉参加2025国际铸造展',
+  date: '2025-05-15',
+  category: '公司新闻',
+  body: '新鼎电炉携最新IGBT中频炉产品亮相2025国际铸造展览会，展示了50kW-5000kW全系列产品。展会期间，公司与多家国内外客户达成初步合作意向。',
+};
+---
+
+<MainLayout title={newsContent.title}>
+  <article class="py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="mb-8">
+        <span class="text-sm bg-primary/10 text-primary px-3 py-1 rounded-full">{newsContent.category}</span>
+        <span class="text-sm text-gray-400 ml-3">{newsContent.date}</span>
+      </div>
+      <h1 class="text-3xl font-bold mb-8">{newsContent.title}</h1>
+      <div class="prose max-w-none text-gray-700 leading-relaxed">
+        <p>{newsContent.body}</p>
+      </div>
+      <div class="mt-12 pt-6 border-t">
+        <a href="/news" class="text-primary hover:underline">← 返回新闻列表</a>
+      </div>
+    </div>
+  </article>
+</MainLayout>

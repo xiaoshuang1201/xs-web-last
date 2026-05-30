@@ -1,0 +1,14 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import RepairForm from '../components/RepairForm';
+---
+
+<MainLayout title="售后报修">
+  <section class="py-16">
+    <div class="max-w-2xl mx-auto px-4">
+      <h1 class="text-3xl font-bold mb-2 text-center">售后报修</h1>
+      <p class="text-gray-500 text-center mb-10">填写下方报修表单，我们将在2小时内联系您</p>
+      <RepairForm client:load />
+    </div>
+  </section>
+</MainLayout>
