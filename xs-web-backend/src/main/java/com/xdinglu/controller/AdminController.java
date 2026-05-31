@@ -1,13 +1,14 @@
 package com.xdinglu.controller;
 
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.xdinglu.config.JwtUtil;
 import com.xdinglu.dto.LoginRequest;
 import com.xdinglu.entity.Inquiry;
 import com.xdinglu.entity.Repair;
-import com.xdinglu.repository.InquiryRepository;
-import com.xdinglu.repository.RepairRepository;
-import com.xdinglu.repository.NewsRepository;
-import com.xdinglu.repository.ProductRepository;
+import com.xdinglu.mapper.InquiryMapper;
+import com.xdinglu.mapper.NewsMapper;
+import com.xdinglu.mapper.ProductMapper;
+import com.xdinglu.mapper.RepairMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -24,10 +25,10 @@ import java.util.Map;
 public class AdminController {
 
     private final JwtUtil jwtUtil;
-    private final InquiryRepository inquiryRepository;
-    private final RepairRepository repairRepository;
-    private final ProductRepository productRepository;
-    private final NewsRepository newsRepository;
+    private final InquiryMapper inquiryMapper;
+    private final RepairMapper repairMapper;
+    private final ProductMapper productMapper;
+    private final NewsMapper newsMapper;
 
     @Value("${admin.username}")
     private String adminUsername;
@@ -53,21 +54,26 @@ public class AdminController {
     @GetMapping("/dashboard")
     public ResponseEntity<Map<String, Object>> dashboard() {
         return ResponseEntity.ok(Map.of(
-                "productCount", productRepository.count(),
-                "newsCount", newsRepository.count(),
-                "todayInquiryCount", inquiryRepository.countByCreatedAtAfter(
-                        LocalDate.now().atStartOfDay()),
-                "pendingRepairCount", repairRepository.countByStatus("pending")
+                "productCount", productMapper.selectCount(null),
+                "newsCount", newsMapper.selectCount(null),
+                "todayInquiryCount", inquiryMapper.selectCount(
+                        Wrappers.<Inquiry>lambdaQuery()
+                                .gt(Inquiry::getCreatedAt, LocalDate.now().atStartOfDay())),
+                "pendingRepairCount", repairMapper.selectCount(
+                        Wrappers.<Repair>lambdaQuery()
+                                .eq(Repair::getStatus, "pending"))
         ));
     }
 
     @GetMapping("/inquiries")
     public ResponseEntity<List<Inquiry>> inquiries() {
-        return ResponseEntity.ok(inquiryRepository.findAllByOrderByCreatedAtDesc());
+        return ResponseEntity.ok(inquiryMapper.selectList(
+                Wrappers.<Inquiry>lambdaQuery().orderByDesc(Inquiry::getCreatedAt)));
     }
 
     @GetMapping("/repairs")
     public ResponseEntity<List<Repair>> repairs() {
-        return ResponseEntity.ok(repairRepository.findAllByOrderByCreatedAtDesc());
+        return ResponseEntity.ok(repairMapper.selectList(
+                Wrappers.<Repair>lambdaQuery().orderByDesc(Repair::getCreatedAt)));
     }
 }

@@ -1,8 +1,9 @@
 package com.xdinglu.service;
 
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.xdinglu.dto.NewsRequest;
 import com.xdinglu.entity.News;
-import com.xdinglu.repository.NewsRepository;
+import com.xdinglu.mapper.NewsMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,15 +14,19 @@ import java.util.List;
 @RequiredArgsConstructor
 public class NewsService {
 
-    private final NewsRepository newsRepository;
+    private final NewsMapper newsMapper;
 
     public List<News> findAll() {
-        return newsRepository.findAllByOrderByPublishedAtDesc();
+        return newsMapper.selectList(
+                Wrappers.<News>lambdaQuery().orderByDesc(News::getPublishedAt));
     }
 
     public News findById(Long id) {
-        return newsRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("新闻不存在"));
+        News news = newsMapper.selectById(id);
+        if (news == null) {
+            throw new RuntimeException("新闻不存在");
+        }
+        return news;
     }
 
     public News create(NewsRequest request) {
@@ -32,7 +37,8 @@ public class NewsService {
         news.setCoverUrl(request.getCoverUrl());
         news.setPublishedAt(request.getPublishedAt() != null
                 ? request.getPublishedAt() : LocalDateTime.now());
-        return newsRepository.save(news);
+        newsMapper.insert(news);
+        return news;
     }
 
     public News update(Long id, NewsRequest request) {
@@ -44,11 +50,11 @@ public class NewsService {
         if (request.getPublishedAt() != null) {
             news.setPublishedAt(request.getPublishedAt());
         }
-        return newsRepository.save(news);
+        newsMapper.updateById(news);
+        return news;
     }
 
     public void delete(Long id) {
-        News news = findById(id);
-        newsRepository.delete(news);
+        newsMapper.deleteById(id);
     }
 }

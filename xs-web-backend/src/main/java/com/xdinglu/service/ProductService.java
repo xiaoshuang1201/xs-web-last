@@ -1,31 +1,41 @@
 package com.xdinglu.service;
 
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.xdinglu.entity.Product;
-import com.xdinglu.repository.ProductRepository;
+import com.xdinglu.mapper.ProductMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class ProductService {
 
-    private final ProductRepository productRepository;
+    private final ProductMapper productMapper;
 
     public List<Product> findAll(String category) {
         if (category != null && !category.isBlank()) {
-            return productRepository.findByCategoryOrderBySortOrderAsc(category);
+            return productMapper.selectList(
+                    Wrappers.<Product>lambdaQuery()
+                            .eq(Product::getCategory, category)
+                            .orderByAsc(Product::getSortOrder));
         }
-        return productRepository.findAllByOrderBySortOrderAsc();
+        return productMapper.selectList(
+                Wrappers.<Product>lambdaQuery().orderByAsc(Product::getSortOrder));
     }
 
     public Product findById(Long id) {
-        return productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("产品不存在"));
+        Product product = productMapper.selectById(id);
+        if (product == null) {
+            throw new RuntimeException("产品不存在");
+        }
+        return product;
     }
 
     public Product create(Product product) {
-        return productRepository.save(product);
+        productMapper.insert(product);
+        return product;
     }
 
     public Product update(Long id, Product updated) {
@@ -41,11 +51,11 @@ public class ProductService {
         product.setSpecs(updated.getSpecs());
         product.setImageUrl(updated.getImageUrl());
         product.setSortOrder(updated.getSortOrder());
-        return productRepository.save(product);
+        productMapper.updateById(product);
+        return product;
     }
 
     public void delete(Long id) {
-        Product product = findById(id);
-        productRepository.delete(product);
+        productMapper.deleteById(id);
     }
 }

@@ -1,36 +1,58 @@
 package com.xdinglu.rag;
 
 import org.springframework.stereotype.Component;
+
 import java.util.*;
 
 @Component
 public class SimpleVectorMatcher {
 
-    private static final double THRESHOLD = 0.8;
+    /** 直接命中阈值：>= 该分值时认为可以直接返回 FAQ 答案 */
+    public static final double HIT_THRESHOLD = 0.8;
 
+    /** 相关阈值：>= 该分值时认为相关，可作为 LLM 上下文参考 */
+    public static final double RELATED_THRESHOLD = 0.2;
+
+    /**
+     * 严格匹配：用于直接命中 FAQ
+     */
     public Optional<FaqEntry> match(String query, List<FaqEntry> entries) {
-        if (entries.isEmpty()) return Optional.empty();
+        List<Scored<FaqEntry>> ranked = rank(query, entries);
+        if (ranked.isEmpty()) return Optional.empty();
+        Scored<FaqEntry> top = ranked.get(0);
+        if (top.score >= HIT_THRESHOLD) {
+            return Optional.of(top.value);
+        }
+        return Optional.empty();
+    }
 
+    /**
+     * 召回 Top-N 相关 FAQ（用于作为 LLM 上下文），过滤掉相关度过低的
+     */
+    public List<FaqEntry> topRelevant(String query, List<FaqEntry> entries, int topN) {
+        List<Scored<FaqEntry>> ranked = rank(query, entries);
+        List<FaqEntry> result = new ArrayList<>();
+        for (Scored<FaqEntry> s : ranked) {
+            if (result.size() >= topN) break;
+            if (s.score < RELATED_THRESHOLD) break;
+            result.add(s.value);
+        }
+        return result;
+    }
+
+    private List<Scored<FaqEntry>> rank(String query, List<FaqEntry> entries) {
+        if (entries == null || entries.isEmpty()) return Collections.emptyList();
         Map<String, Double> queryVec = tokenize(query);
 
-        FaqEntry best = null;
-        double bestScore = 0;
-
+        List<Scored<FaqEntry>> list = new ArrayList<>();
         for (FaqEntry entry : entries) {
             String text = entry.getQuestion() + " " + entry.getKeywords();
             Map<String, Double> entryVec = tokenize(text);
             double score = cosineSimilarity(queryVec, entryVec);
-
-            if (score > bestScore) {
-                bestScore = score;
-                best = entry;
-            }
+            list.add(new Scored<>(entry, score));
         }
-
-        if (best != null && bestScore >= THRESHOLD) {
-            return Optional.of(best);
-        }
-        return Optional.empty();
+        list.sort((a, b) -> Double.compare(b.score, a.score));
+        return list;
     }
 
     private Map<String, Double> tokenize(String text) {
@@ -78,4 +100,6 @@ public class SimpleVectorMatcher {
         if (normA == 0 || normB == 0) return 0;
         return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
     }
+
+    private record Scored<T>(T value, double score) {}
 }

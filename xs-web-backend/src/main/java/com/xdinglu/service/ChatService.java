@@ -1,49 +1,87 @@
 package com.xdinglu.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.xdinglu.dto.ChatRequest;
 import com.xdinglu.dto.ChatResponse;
 import com.xdinglu.entity.Product;
 import com.xdinglu.rag.FaqEntry;
 import com.xdinglu.rag.FaqLoader;
 import com.xdinglu.rag.SimpleVectorMatcher;
+import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.messages.AssistantMessage;
+import org.springframework.ai.chat.messages.Message;
+import org.springframework.ai.chat.messages.SystemMessage;
+import org.springframework.ai.chat.messages.UserMessage;
+import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * 智能客服服务
+ * 流程：
+ *  1) 本地 RAG 高分命中 FAQ -> 直接返回 FAQ 答案
+ *  2) 未命中 -> 召回 Top-N 相关 FAQ 作为上下文，调用 LLM 正常问答
+ *  3) LLM 调用失败 -> 兜底文案
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class ChatService {
 
+    /** RAG 召回作为 LLM 上下文的最大 FAQ 条数 */
+    private static final int CONTEXT_TOP_N = 3;
+
     private final FaqLoader faqLoader;
     private final SimpleVectorMatcher matcher;
     private final ProductService productService;
-    private final RestTemplate deepseekRestTemplate;
-    private final ObjectMapper objectMapper = new ObjectMapper();
-
+    private final ChatClient.Builder chatClientBuilder;
     private final AdminConfigService configService;
-
-    @Value("${deepseek.api-url}")
-    private String apiUrl;
-
-    @Value("${deepseek.model}")
-    private String model;
 
     @Value("${app.company-name}")
     private String companyName;
 
+    /** classpath:prompts/system-prompt.md，作为默认 prompt 模板 */
+    @Value("classpath:prompts/system-prompt.md")
+    private Resource systemPromptResource;
+
+    private String defaultPromptTemplate;
+    private ChatClient chatClient;
+
+    @PostConstruct
+    public void init() {
+        try {
+            this.defaultPromptTemplate = systemPromptResource.getContentAsString(StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            log.error("加载 system-prompt.md 失败，将使用内置兜底模板", e);
+            this.defaultPromptTemplate = """
+                    你是{companyName}的智能客服助手。
+
+                    产品资料：
+                    {productInfo}
+
+                    参考资料：
+                    {faqContext}
+
+                    请专业、简洁地回答用户的电炉相关问题，控制在 300 字以内。
+                    """;
+        }
+        this.chatClient = chatClientBuilder.build();
+    }
+
     public ChatResponse chat(ChatRequest request) {
-        // 1. RAG match
-        Optional<FaqEntry> match = matcher.match(request.getMessage(), faqLoader.getEntries());
+        String userMsg = request.getMessage();
+
+        // 1. RAG 高分直接命中
+        Optional<FaqEntry> match = matcher.match(userMsg, faqLoader.getEntries());
         if (match.isPresent()) {
             FaqEntry entry = match.get();
             return ChatResponse.builder()
@@ -53,78 +91,86 @@ public class ChatService {
                     .build();
         }
 
-        // 2. DeepSeek fallback
+        // 2. 未命中：召回相关 FAQ 作为上下文，调用 LLM
+        List<FaqEntry> relatedFaqs = matcher.topRelevant(userMsg, faqLoader.getEntries(), CONTEXT_TOP_N);
         try {
-            String reply = callDeepSeek(request);
+            String reply = callAi(request, relatedFaqs);
             return ChatResponse.builder()
                     .reply(reply)
-                    .source("deepseek")
-                    .suggestions(List.of("还有其他问题吗？", "需要询价？"))
+                    .source(relatedFaqs.isEmpty() ? "llm" : "llm-rag")
+                    .suggestions(List.of("还有其他问题吗？", "需要询价？", "我要报修"))
                     .build();
         } catch (Exception e) {
-            log.error("DeepSeek API 调用异常", e);
+            log.error("Spring AI 调用异常", e);
             return fallback();
         }
     }
 
-    private String callDeepSeek(ChatRequest request) throws Exception {
-        ObjectNode body = objectMapper.createObjectNode();
-        body.put("model", model);
-
-        ArrayNode messages = body.putArray("messages");
-
-        ObjectNode sysMsg = objectMapper.createObjectNode();
-        sysMsg.put("role", "system");
-        sysMsg.put("content", buildSystemPrompt());
-        messages.add(sysMsg);
+    private String callAi(ChatRequest request, List<FaqEntry> relatedFaqs) {
+        List<Message> messages = new ArrayList<>();
+        messages.add(new SystemMessage(buildSystemPrompt(relatedFaqs)));
 
         if (request.getHistory() != null) {
             for (ChatRequest.ChatMessage msg : request.getHistory()) {
-                ObjectNode m = objectMapper.createObjectNode();
-                m.put("role", msg.getRole());
-                m.put("content", msg.getContent());
-                messages.add(m);
+                if ("assistant".equalsIgnoreCase(msg.getRole())) {
+                    messages.add(new AssistantMessage(msg.getContent()));
+                } else {
+                    messages.add(new UserMessage(msg.getContent()));
+                }
             }
         }
 
-        ObjectNode userMsg = objectMapper.createObjectNode();
-        userMsg.put("role", "user");
-        userMsg.put("content", request.getMessage());
-        messages.add(userMsg);
+        messages.add(new UserMessage(request.getMessage()));
 
-        body.put("temperature", 0.7);
-        body.put("max_tokens", 800);
-
-        String response = deepseekRestTemplate.postForObject(apiUrl, body.toString(), String.class);
-        JsonNode root = objectMapper.readTree(response);
-        return root.path("choices").get(0).path("message").path("content").asText();
+        return chatClient.prompt(new Prompt(messages))
+                .call()
+                .content();
     }
 
-    private String buildSystemPrompt() {
-        String customPrompt = configService.get("system_prompt", "");
-        if (customPrompt != null && !customPrompt.isBlank()) {
-            return customPrompt;
+    /**
+     * 构建系统 Prompt：
+     *  - 优先使用管理后台配置的自定义 prompt（system_prompt）
+     *  - 否则使用 classpath:prompts/system-prompt.md 模板
+     *  - 模板支持占位符：{companyName} / {productInfo} / {faqContext}
+     */
+    private String buildSystemPrompt(List<FaqEntry> relatedFaqs) {
+        String template = configService.get("system_prompt", "");
+        if (template == null || template.isBlank()) {
+            template = defaultPromptTemplate;
         }
 
+        String productInfo = buildProductInfo();
+        String faqContext = buildFaqContext(relatedFaqs);
+
+        return template
+                .replace("{companyName}", companyName == null ? "" : companyName)
+                .replace("{productInfo}", productInfo)
+                .replace("{faqContext}", faqContext);
+    }
+
+    private String buildProductInfo() {
         List<Product> products = productService.findAll(null);
-        StringBuilder productInfo = new StringBuilder();
-        for (Product p : products) {
-            productInfo.append(String.format("- %s (%s): %s, 功率%s\n", p.getName(), p.getModel(), p.getDescription(), p.getPowerRange()));
+        if (products == null || products.isEmpty()) {
+            return "（暂无产品资料）";
         }
+        StringBuilder sb = new StringBuilder();
+        for (Product p : products) {
+            sb.append(String.format("- %s (%s): %s, 功率%s%n",
+                    p.getName(), p.getModel(), p.getDescription(), p.getPowerRange()));
+        }
+        return sb.toString().trim();
+    }
 
-        return String.format("""
-                你是%s的智能客服助手。请根据以下产品信息回答用户问题：
-
-                产品列表：
-                %s
-
-                规则：
-                1. 只回答电炉产品、选型、售后相关的问题
-                2. 遇到询价需求，引导用户填写在线询价表单
-                3. 遇到报修需求，引导用户填写售后报修表单
-                4. 回答简洁专业，不超过300字
-                5. 无法回答时，建议用户拨打公司电话
-                """, companyName, productInfo.toString());
+    private String buildFaqContext(List<FaqEntry> relatedFaqs) {
+        if (relatedFaqs == null || relatedFaqs.isEmpty()) {
+            return "（暂无相关 FAQ）";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (FaqEntry f : relatedFaqs) {
+            sb.append("Q: ").append(f.getQuestion()).append('\n')
+              .append("A: ").append(f.getAnswer()).append("\n\n");
+        }
+        return sb.toString().trim();
     }
 
     private ChatResponse fallback() {

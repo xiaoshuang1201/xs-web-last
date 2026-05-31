@@ -1,33 +1,30 @@
 package com.xdinglu.entity;
 
-import jakarta.persistence.*;
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.*;
+
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "admin_config")
+@TableName("admin_config")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class AdminConfig {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
-    @Column(name = "config_key", nullable = false, unique = true, length = 100)
+    @TableField("config_key")
     private String configKey;
 
-    @Column(name = "config_value", nullable = false, columnDefinition = "TEXT")
+    @TableField("config_value")
     private String configValue;
 
-    @Column(name = "updated_at")
+    @TableField(value = "updated_at", fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updatedAt;
-
-    @PrePersist
-    @PreUpdate
-    protected void onUpdate() {
-        updatedAt = LocalDateTime.now();
-    }
 }

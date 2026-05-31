@@ -2,7 +2,7 @@ package com.xdinglu.service;
 
 import com.xdinglu.dto.RepairRequest;
 import com.xdinglu.entity.Repair;
-import com.xdinglu.repository.RepairRepository;
+import com.xdinglu.mapper.RepairMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class RepairService {
 
-    private final RepairRepository repairRepository;
+    private final RepairMapper repairMapper;
     private final EmailService emailService;
 
     public void submit(RepairRequest request) {
@@ -24,7 +24,7 @@ public class RepairService {
                 .description(request.getDescription())
                 .build();
 
-        repairRepository.save(repair);
+        repairMapper.insert(repair);
         log.info("报修已保存: id={}, name={}", repair.getId(), repair.getName());
 
         try {

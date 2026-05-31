@@ -2,7 +2,7 @@ package com.xdinglu.service;
 
 import com.xdinglu.dto.InquiryRequest;
 import com.xdinglu.entity.Inquiry;
-import com.xdinglu.repository.InquiryRepository;
+import com.xdinglu.mapper.InquiryMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class InquiryService {
 
-    private final InquiryRepository inquiryRepository;
+    private final InquiryMapper inquiryMapper;
     private final EmailService emailService;
 
     public void submit(InquiryRequest request) {
@@ -24,7 +24,7 @@ public class InquiryService {
                 .description(request.getDescription())
                 .build();
 
-        inquiryRepository.save(inquiry);
+        inquiryMapper.insert(inquiry);
         log.info("询价已保存: id={}, name={}", inquiry.getId(), inquiry.getName());
 
         try {
